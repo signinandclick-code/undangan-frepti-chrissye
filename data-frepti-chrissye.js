@@ -96,8 +96,8 @@ window.undanganFreptiChrissye = {
   },
 
   audio: {
-    src: "assets/audio/in-my-imagination.mp3",
-    title: "In My Imagination",
+    src: "assets/audio/pilihanku-maliq-d-essentials.mp3",
+    title: "Pilihanku — Maliq & D'Essentials",
   },
 
   closingText:
