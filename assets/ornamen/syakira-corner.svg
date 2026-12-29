@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" fill="none">
+  <defs>
+    <radialGradient id="creamPetal" cx="45%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#fffdf8"/>
+      <stop offset="65%" stop-color="#f3e5cc"/>
+      <stop offset="100%" stop-color="#dfca9f"/>
+    </radialGradient>
+    <radialGradient id="mauvePetal" cx="40%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#b9838a"/>
+      <stop offset="60%" stop-color="#89565c"/>
+      <stop offset="100%" stop-color="#5d363b"/>
+    </radialGradient>
+    <linearGradient id="sageLeaf" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#b2b59c"/>
+      <stop offset="55%" stop-color="#8b9177"/>
+      <stop offset="100%" stop-color="#6b715a"/>
+    </linearGradient>
+    <linearGradient id="goldLeaf" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#dfd0a8"/>
+      <stop offset="100%" stop-color="#b29864"/>
+    </linearGradient>
+    <radialGradient id="blueBloom" cx="45%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#cfd8ef"/>
+      <stop offset="100%" stop-color="#8e9dc4"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Flowing botanical stems -->
+  <path d="M18 14 C72 28, 132 34, 224 22" stroke="#9e8c68" stroke-width="2.2" stroke-linecap="round" opacity="0.7"/>
+  <path d="M16 18 C28 96, 36 168, 22 286" stroke="#858a72" stroke-width="2.2" stroke-linecap="round" opacity="0.7"/>
+  <path d="M26 24 C68 62, 112 96, 152 132" stroke="#9b7b7d" stroke-width="1.6" stroke-linecap="round" opacity="0.55"/>
+
+  <!-- Sage & gold foliage sprays along top -->
+  <g opacity="0.9">
+    <path d="M148 22 C164 6, 192 8, 206 20 C186 30, 162 32, 148 22 Z" fill="url(#goldLeaf)"/>
+    <path d="M196 20 C214 6, 240 10, 256 22 C236 32, 212 31, 196 20 Z" fill="url(#goldLeaf)"/>
+    <path d="M120 34 C138 22, 166 28, 178 44 C156 50, 132 46, 120 34 Z" fill="url(#sageLeaf)"/>
+    <path d="M164 40 C184 30, 212 38, 224 52 C202 58, 178 52, 164 40 Z" fill="url(#sageLeaf)" opacity="0.8"/>
+  </g>
+
+  <!-- Sage & gold foliage sprays along left -->
+  <g opacity="0.9">
+    <path d="M24 166 C8 186, 10 218, 22 238 C36 218, 38 186, 24 166 Z" fill="url(#sageLeaf)"/>
+    <path d="M36 214 C22 236, 26 268, 38 292 C52 268, 52 236, 36 214 Z" fill="url(#sageLeaf)" opacity="0.85"/>
+    <path d="M18 264 C6 286, 12 318, 26 336 C38 314, 34 282, 18 264 Z" fill="url(#goldLeaf)" opacity="0.85"/>
+    <path d="M44 134 C58 148, 66 172, 56 192 C40 178, 34 154, 44 134 Z" fill="url(#goldLeaf)" opacity="0.85"/>
+  </g>
+
+  <!-- Large Cream Dahlia (left-mid) -->
+  <g transform="translate(36, 118)">
+    <g fill="url(#creamPetal)" stroke="#cbb48a" stroke-width="0.6">
+      <ellipse cx="0" cy="-24" rx="10" ry="22"/>
+      <ellipse cx="18" cy="-16" rx="10" ry="22" transform="rotate(42 18 -16)"/>
+      <ellipse cx="24" cy="4" rx="10" ry="22" transform="rotate(84 24 4)"/>
+      <ellipse cx="14" cy="22" rx="10" ry="22" transform="rotate(132 14 22)"/>
+      <ellipse cx="-8" cy="24" rx="10" ry="22" transform="rotate(178 -8 24)"/>
+      <ellipse cx="-22" cy="10" rx="10" ry="22" transform="rotate(228 -22 10)"/>
+      <ellipse cx="-18" cy="-14" rx="10" ry="22" transform="rotate(296 -18 -14)"/>
+    </g>
+    <circle cx="0" cy="0" r="10" fill="#e5c88e"/>
+    <circle cx="0" cy="0" r="5" fill="#b79156"/>
+  </g>
+
+  <!-- Dusty Rose / Mauve Flower (top-left corner) -->
+  <g transform="translate(38, 42)">
+    <g fill="url(#mauvePetal)" stroke="#683d43" stroke-width="0.6">
+      <ellipse cx="0" cy="-18" rx="11" ry="18"/>
+      <ellipse cx="17" cy="-6" rx="11" ry="18" transform="rotate(68 17 -6)"/>
+      <ellipse cx="11" cy="15" rx="11" ry="18" transform="rotate(140 11 15)"/>
+      <ellipse cx="-11" cy="15" rx="11" ry="18" transform="rotate(218 -11 15)"/>
+      <ellipse cx="-17" cy="-6" rx="11" ry="18" transform="rotate(292 -17 -6)"/>
+    </g>
+    <circle cx="0" cy="0" r="7" fill="#ecd5a4"/>
+    <circle cx="0" cy="0" r="3.2" fill="#5e363b"/>
+  </g>
+
+  <!-- Ivory Magnolia / Blossom (top-center) -->
+  <g transform="translate(106, 46)">
+    <g fill="url(#creamPetal)" stroke="#c7b299" stroke-width="0.6">
+      <ellipse cx="0" cy="-19" rx="12" ry="20"/>
+      <ellipse cx="18" cy="-5" rx="12" ry="19" transform="rotate(70 18 -5)"/>
+      <ellipse cx="11" cy="16" rx="12" ry="19" transform="rotate(144 11 16)"/>
+      <ellipse cx="-11" cy="16" rx="12" ry="19" transform="rotate(216 -11 16)"/>
+      <ellipse cx="-18" cy="-5" rx="12" ry="19" transform="rotate(290 -18 -5)"/>
+    </g>
+    <circle cx="0" cy="0" r="6.5" fill="#89565c"/>
+    <circle cx="0" cy="0" r="2.8" fill="#f3dfb7"/>
+  </g>
+
+  <!-- Small Periwinkle & Gold Accent Blossoms -->
+  <g transform="translate(30, 198)">
+    <circle cx="0" cy="-8" r="6" fill="url(#blueBloom)"/>
+    <circle cx="8" cy="-2" r="6" fill="url(#blueBloom)"/>
+    <circle cx="5" cy="7" r="6" fill="url(#blueBloom)"/>
+    <circle cx="-5" cy="7" r="6" fill="url(#blueBloom)"/>
+    <circle cx="-8" cy="-2" r="6" fill="url(#blueBloom)"/>
+    <circle cx="0" cy="0" r="3.2" fill="#e6c47a"/>
+  </g>
+
+  <g transform="translate(62, 182) scale(0.75)">
+    <circle cx="0" cy="-8" r="6" fill="url(#mauvePetal)"/>
+    <circle cx="8" cy="-2" r="6" fill="url(#mauvePetal)"/>
+    <circle cx="5" cy="7" r="6" fill="url(#mauvePetal)"/>
+    <circle cx="-5" cy="7" r="6" fill="url(#mauvePetal)"/>
+    <circle cx="-8" cy="-2" r="6" fill="url(#mauvePetal)"/>
+    <circle cx="0" cy="0" r="3" fill="#f1d7a2"/>
+  </g>
+
+  <g transform="translate(154, 72) scale(0.72)">
+    <circle cx="0" cy="-8" r="6" fill="url(#blueBloom)"/>
+    <circle cx="8" cy="-2" r="6" fill="url(#blueBloom)"/>
+    <circle cx="5" cy="7" r="6" fill="url(#blueBloom)"/>
+    <circle cx="-5" cy="7" r="6" fill="url(#blueBloom)"/>
+    <circle cx="-8" cy="-2" r="6" fill="url(#blueBloom)"/>
+    <circle cx="0" cy="0" r="3" fill="#e6c47a"/>
+  </g>
+</svg>

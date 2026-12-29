@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 420" fill="none">
+  <defs>
+    <radialGradient id="roseCoral" cx="40%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#eab0a4"/>
+      <stop offset="55%" stop-color="#c96d62"/>
+      <stop offset="100%" stop-color="#89474d"/>
+    </radialGradient>
+    <radialGradient id="creamFl" cx="45%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#fffcf5"/>
+      <stop offset="100%" stop-color="#e1cca5"/>
+    </radialGradient>
+    <linearGradient id="leafG" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#a8ae92"/>
+      <stop offset="100%" stop-color="#6b775c"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Curved vine stem following oval edge -->
+  <path d="M120 26 C64 96, 46 196, 72 308 C84 352, 108 386, 134 406" stroke="#7d8368" stroke-width="2.2" stroke-linecap="round"/>
+
+  <!-- Foliage leaves -->
+  <path d="M78 72 C46 58, 28 74, 36 96 C58 96, 74 86, 78 72 Z" fill="url(#leafG)"/>
+  <path d="M58 148 C24 142, 14 166, 30 184 C52 178, 62 164, 58 148 Z" fill="url(#leafG)"/>
+  <path d="M62 240 C28 242, 20 268, 40 284 C60 274, 68 258, 62 240 Z" fill="url(#leafG)"/>
+  <path d="M84 328 C52 338, 48 366, 72 378 C88 364, 94 346, 84 328 Z" fill="url(#leafG)"/>
+  <path d="M96 106 C118 96, 134 114, 122 132 C104 128, 94 118, 96 106 Z" fill="url(#leafG)" opacity="0.82"/>
+  <path d="M82 282 C106 274, 122 292, 108 312 C90 306, 80 294, 82 282 Z" fill="url(#leafG)" opacity="0.82"/>
+
+  <!-- Top coral-rose blossom -->
+  <g transform="translate(86, 62)">
+    <ellipse cx="0" cy="-14" rx="9" ry="14" fill="url(#roseCoral)"/>
+    <ellipse cx="14" cy="-4" rx="9" ry="14" transform="rotate(72 14 -4)" fill="url(#roseCoral)"/>
+    <ellipse cx="8" cy="12" rx="9" ry="14" transform="rotate(144 8 12)" fill="url(#roseCoral)"/>
+    <ellipse cx="-8" cy="12" rx="9" ry="14" transform="rotate(216 -8 12)" fill="url(#roseCoral)"/>
+    <ellipse cx="-14" cy="-4" rx="9" ry="14" transform="rotate(288 -14 -4)" fill="url(#roseCoral)"/>
+    <circle cx="0" cy="0" r="5" fill="#f5dfb0"/>
+  </g>
+
+  <!-- Mid-upper cream flower -->
+  <g transform="translate(56, 158) scale(0.92)">
+    <ellipse cx="0" cy="-14" rx="9" ry="14" fill="url(#creamFl)" stroke="#cbb48a" stroke-width="0.6"/>
+    <ellipse cx="14" cy="-4" rx="9" ry="14" transform="rotate(72 14 -4)" fill="url(#creamFl)" stroke="#cbb48a" stroke-width="0.6"/>
+    <ellipse cx="8" cy="12" rx="9" ry="14" transform="rotate(144 8 12)" fill="url(#creamFl)" stroke="#cbb48a" stroke-width="0.6"/>
+    <ellipse cx="-8" cy="12" rx="9" ry="14" transform="rotate(216 -8 12)" fill="url(#creamFl)" stroke="#cbb48a" stroke-width="0.6"/>
+    <ellipse cx="-14" cy="-4" rx="9" ry="14" transform="rotate(288 -14 -4)" fill="url(#creamFl)" stroke="#cbb48a" stroke-width="0.6"/>
+    <circle cx="0" cy="0" r="5" fill="#89565c"/>
+  </g>
+
+  <!-- Mid-lower coral-rose blossom -->
+  <g transform="translate(64, 248) scale(1.05)">
+    <ellipse cx="0" cy="-14" rx="9" ry="14" fill="url(#roseCoral)"/>
+    <ellipse cx="14" cy="-4" rx="9" ry="14" transform="rotate(72 14 -4)" fill="url(#roseCoral)"/>
+    <ellipse cx="8" cy="12" rx="9" ry="14" transform="rotate(144 8 12)" fill="url(#roseCoral)"/>
+    <ellipse cx="-8" cy="12" rx="9" ry="14" transform="rotate(216 -8 12)" fill="url(#roseCoral)"/>
+    <ellipse cx="-14" cy="-4" rx="9" ry="14" transform="rotate(288 -14 -4)" fill="url(#roseCoral)"/>
+    <circle cx="0" cy="0" r="5" fill="#f5dfb0"/>
+  </g>
+
+  <!-- Bottom accent cluster -->
+  <g transform="translate(96, 350) scale(0.86)">
+    <ellipse cx="0" cy="-14" rx="9" ry="14" fill="url(#creamFl)" stroke="#cbb48a" stroke-width="0.6"/>
+    <ellipse cx="14" cy="-4" rx="9" ry="14" transform="rotate(72 14 -4)" fill="url(#creamFl)" stroke="#cbb48a" stroke-width="0.6"/>
+    <ellipse cx="8" cy="12" rx="9" ry="14" transform="rotate(144 8 12)" fill="url(#creamFl)" stroke="#cbb48a" stroke-width="0.6"/>
+    <ellipse cx="-8" cy="12" rx="9" ry="14" transform="rotate(216 -8 12)" fill="url(#creamFl)" stroke="#cbb48a" stroke-width="0.6"/>
+    <ellipse cx="-14" cy="-4" rx="9" ry="14" transform="rotate(288 -14 -4)" fill="url(#creamFl)" stroke="#cbb48a" stroke-width="0.6"/>
+    <circle cx="0" cy="0" r="5" fill="#89565c"/>
+  </g>
+</svg>

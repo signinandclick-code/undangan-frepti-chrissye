@@ -3,17 +3,17 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Generator Link Tamu — Undangan Frepti &amp; Chrissye</title>
+    <title>Generator Link Tamu — Undangan Puput &amp; Chriss</title>
     <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Quicksand:wght@500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
     <style>
       * { box-sizing: border-box; margin: 0; padding: 0; }
       body {
-        font-family: "Quicksand", system-ui, sans-serif;
-        background: #234a3c;
-        color: #2f3a35;
+        font-family: "Montserrat", system-ui, sans-serif;
+        background: #eae2dc;
+        color: #3a2b2d;
         min-height: 100vh;
         padding: 28px 16px;
         display: flex;
@@ -23,54 +23,56 @@
       .card {
         width: 100%;
         max-width: 540px;
-        background: #fffaf0;
-        border-radius: 20px;
+        background: #faf6f2;
+        border-radius: 22px;
         padding: 28px 24px;
-        border: 2px solid #d2b386;
-        box-shadow: 0 20px 44px rgba(0, 0, 0, 0.28);
+        border: 1.5px solid rgba(137, 86, 92, 0.35);
+        box-shadow: 0 20px 44px rgba(72, 42, 46, 0.12);
       }
       h1 {
-        font-family: "Cormorant Garamond", serif;
-        font-size: 30px;
-        color: #234a3c;
+        font-family: "EB Garamond", serif;
+        font-size: 32px;
+        font-style: italic;
+        color: #89565c;
         margin-bottom: 6px;
       }
-      .sub { font-size: 13.5px; color: #5f6863; margin-bottom: 20px; }
-      label { display: block; font-size: 13px; font-weight: 700; margin: 14px 0 6px; color: #234a3c; }
+      .sub { font-size: 13px; color: #6e5a5c; margin-bottom: 20px; }
+      label { display: block; font-size: 12.5px; font-weight: 600; margin: 14px 0 6px; color: #89565c; }
       input, textarea {
         width: 100%;
         padding: 11px 13px;
-        border-radius: 10px;
-        border: 1px solid #d7cfc2;
+        border-radius: 12px;
+        border: 1px solid rgba(137, 86, 92, 0.28);
         font-family: inherit;
-        font-size: 14px;
+        font-size: 13.5px;
         background: #fff;
+        color: #3a2b2d;
       }
-      textarea { min-height: 170px; resize: vertical; line-height: 1.55; }
+      textarea { min-height: 185px; resize: vertical; line-height: 1.55; }
       .row { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
       button, a.btn {
         flex: 1;
         min-width: 140px;
         text-align: center;
         padding: 11px 16px;
-        border-radius: 10px;
+        border-radius: 999px;
         border: none;
-        background: #234a3c;
-        color: #fff;
-        font-family: inherit;
-        font-size: 13.5px;
-        font-weight: 700;
+        background: #89565c;
+        color: #eae2dc;
+        font-family: "EB Garamond", serif;
+        font-size: 16px;
+        font-weight: 600;
         text-decoration: none;
         cursor: pointer;
       }
-      button.alt { background: #b89c7a; }
-      .status { margin-top: 10px; font-size: 12.5px; color: #1e7a48; min-height: 18px; }
+      button.alt { background: #b49497; color: #fff; }
+      .status { margin-top: 10px; font-size: 12.5px; color: #5f7a5b; min-height: 18px; }
     </style>
   </head>
   <body>
     <div class="card">
       <h1>Generator Link Tamu</h1>
-      <p class="sub">Undangan Digital Frepti &amp; Chrissye · Sabtu, 30 Januari 2027</p>
+      <p class="sub">Undangan Digital Puput &amp; Chriss · Sabtu, 06 Februari 2027 · ASSYIIK Resto Setu Cipayung</p>
 
       <label for="base-url">URL Utama Undangan</label>
       <input id="base-url" type="url" />
@@ -105,12 +107,13 @@
         const msg =
           `Shalom / Selamat sejahtera,\n\n` +
           `Kepada Yth. ${guest},\n\n` +
-          `Tanpa mengurangi rasa hormat, perkenankan kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri acara Pemberkatan & Resepsi Pernikahan kami:\n\n` +
-          `*Frepti Nurul Setya Putri & Chrissye Trisaputro*\n` +
-          `Sabtu, 30 Januari 2027\n` +
-          `Pemberkatan: 09.00 - 11.00 WIB\n` +
-          `Resepsi: 12.00 - 14.00 WIB\n` +
-          `Lokasi: Halaman Baru Cipayung\n\n` +
+          `Tanpa mengurangi rasa hormat, perkenankan kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri acara Pemberkatan Nikah & Resepsi Pernikahan kami:\n\n` +
+          `*Frepti Nurul Setya Putri (Puput) & Chrissye Trisaputro (Chriss)*\n` +
+          `Sabtu, 06 Februari 2027\n` +
+          `Pemberkatan Nikah: 09.00 - 11.00 WIB\n` +
+          `Resepsi Pernikahan: 12.00 - 14.00 WIB\n` +
+          `Lokasi: ASSYIIK Resto Setu Cipayung, Jakarta Timur\n` +
+          `Peta: https://maps.app.goo.gl/vWQkf2bVrfe3Upvz9?g_st=ai\n\n` +
           `Berikut tautan undangan digital kami:\n${link}\n\n` +
           `Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu. Terima kasih.`;
 
