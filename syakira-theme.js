@@ -159,31 +159,83 @@
   const openBtn = $("open-invitation-btn");
   const audio = $("bg-music");
   const musicBtn = $("music-btn");
+  let userPaused = false;
 
   if (audio && data.audio && data.audio.src) {
-    audio.src = data.audio.src;
+    const currentAttr = audio.getAttribute("src");
+    if (currentAttr !== data.audio.src) {
+      audio.src = data.audio.src;
+    }
+    audio.volume = 0.85;
+  }
+
+  function syncMusicBtn() {
+    if (!audio || !musicBtn) return;
+    musicBtn.classList.toggle("is-playing", !audio.paused);
+  }
+
+  if (audio) {
+    audio.addEventListener("play", syncMusicBtn);
+    audio.addEventListener("pause", syncMusicBtn);
+    audio.addEventListener("ended", syncMusicBtn);
+  }
+
+  function removeUnlockListeners() {
+    ["pointerdown", "touchstart", "click", "keydown", "wheel"].forEach((evt) => {
+      window.removeEventListener(evt, unlockAudioOnFirstGesture, true);
+    });
   }
 
   function playMusic() {
     if (!audio) return;
-    audio
-      .play()
-      .then(() => musicBtn && musicBtn.classList.add("is-playing"))
-      .catch(() => {});
+    const p = audio.play();
+    if (p && typeof p.then === "function") {
+      p.then(() => {
+        userPaused = false;
+        syncMusicBtn();
+        removeUnlockListeners();
+      }).catch(() => {
+        syncMusicBtn();
+      });
+    } else {
+      syncMusicBtn();
+    }
+  }
+
+  function unlockAudioOnFirstGesture(e) {
+    if (userPaused || !audio || !audio.paused) {
+      removeUnlockListeners();
+      return;
+    }
+    if (musicBtn && e && musicBtn.contains(e.target)) return;
+    playMusic();
   }
 
   function toggleMusic() {
     if (!audio) return;
     if (audio.paused) {
+      userPaused = false;
       playMusic();
     } else {
+      userPaused = true;
       audio.pause();
-      if (musicBtn) musicBtn.classList.remove("is-playing");
+      syncMusicBtn();
     }
   }
 
   if (musicBtn) {
     musicBtn.addEventListener("click", toggleMusic);
+  }
+
+  // Try immediate autoplay, and fall back to first user interaction if browser blocks it
+  if (audio) {
+    ["pointerdown", "touchstart", "click", "keydown", "wheel"].forEach((evt) => {
+      window.addEventListener(evt, unlockAudioOnFirstGesture, {
+        capture: true,
+        passive: true,
+      });
+    });
+    playMusic();
   }
 
   if (window.innerWidth < 960 && topCover) {
@@ -194,6 +246,7 @@
     openBtn.addEventListener("click", () => {
       topCover.classList.add("is-opened");
       document.body.classList.remove("locked");
+      userPaused = false;
       playMusic();
     });
   }
