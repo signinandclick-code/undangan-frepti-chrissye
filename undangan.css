@@ -2057,21 +2057,19 @@ html.has-motion .section-floral[data-anim].is-visible {
 }
 
 .closing-photo {
-  width: 196px;
-  height: 248px;
+  width: 100%;
   margin: 0 auto 18px;
-  padding: 6px;
-  border-radius: 110px 110px 18px 18px;
-  border: 1.5px solid var(--gold);
-  background: var(--cream);
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
 }
 
 .closing-photo img {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 15%;
-  border-radius: 102px 102px 12px 12px;
+  height: auto;
+  display: block;
+  border-radius: 0;
 }
 
 .closing-text {
