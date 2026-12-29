@@ -74,8 +74,9 @@
     galleryGrid.innerHTML = data.photos.gallery
       .map((item, idx) => {
         const wideClass = idx === 3 ? " gallery-item--wide" : "";
+        const delay = (idx % 4) * 120;
         return `
-          <button type="button" class="gallery-item${wideClass}" data-src="${item.src}" aria-label="${escapeHtml(item.alt)}">
+          <button type="button" class="gallery-item${wideClass}" data-src="${item.src}" data-aos="zoom-in" data-aos-duration="1000" data-aos-delay="${delay}" aria-label="${escapeHtml(item.alt)}">
             <img src="${item.src}" alt="${escapeHtml(item.alt)}" loading="lazy" />
           </button>
         `;
@@ -104,15 +105,15 @@
   if (agendaList && Array.isArray(data.events)) {
     agendaList.innerHTML = data.events
       .map(
-        (ev) => `
-        <article class="agenda-card reveal">
-          <h3 class="agenda-card__title">${escapeHtml(ev.title)}</h3>
-          <div class="agenda-card__date">${escapeHtml(ev.date)}</div>
-          <div class="agenda-card__time">${escapeHtml(ev.time)}</div>
+        (ev, idx) => `
+        <article class="agenda-card" data-aos="${idx % 2 === 0 ? "fade-up-right" : "fade-up-left"}" data-aos-duration="1100" data-aos-delay="${idx * 120}">
+          <h3 class="agenda-card__title" data-aos="zoom-out" data-aos-duration="1000" data-aos-delay="100">${escapeHtml(ev.title)}</h3>
+          <div class="agenda-card__date" data-aos="fade-up" data-aos-duration="900" data-aos-delay="180">${escapeHtml(ev.date)}</div>
+          <div class="agenda-card__time" data-aos="fade-up" data-aos-duration="900" data-aos-delay="240">${escapeHtml(ev.time)}</div>
           <div class="divider-line"></div>
-          <div class="agenda-card__venue">${escapeHtml(ev.venueTitle)}</div>
-          <p class="agenda-card__addr">${escapeHtml(ev.venueAddress)}</p>
-          <div class="agenda-card__actions">
+          <div class="agenda-card__venue" data-aos="fade-up" data-aos-duration="900" data-aos-delay="300">${escapeHtml(ev.venueTitle)}</div>
+          <p class="agenda-card__addr" data-aos="fade-up" data-aos-duration="900" data-aos-delay="360">${escapeHtml(ev.venueAddress)}</p>
+          <div class="agenda-card__actions" data-aos="fade-up" data-aos-duration="900" data-aos-delay="420">
             <a class="btn-pill" href="${ev.mapsUrl}" target="_blank" rel="noopener noreferrer">
               Lihat Peta
             </a>
@@ -248,6 +249,17 @@
       document.body.classList.remove("locked");
       userPaused = false;
       playMusic();
+      // Replay hero AOS entrance right as the cover lifts away
+      const heroSec = $("hero-section");
+      if (heroSec) {
+        const heroAos = heroSec.querySelectorAll("[data-aos]");
+        heroAos.forEach((el) => el.classList.remove("aos-animate"));
+        requestAnimationFrame(() => {
+          setTimeout(() => {
+            heroAos.forEach((el) => el.classList.add("aos-animate"));
+          }, 180);
+        });
+      }
     });
   }
 
@@ -308,38 +320,60 @@
     });
   }
 
-  // 9. Falling petals on desktop primary pane
-  const petalsLayer = $("petals-layer");
-  if (petalsLayer) {
-    for (let i = 0; i < 14; i++) {
+  // 9. Falling petals on desktop primary pane AND mobile cover
+  function spawnPetals(container, count) {
+    if (!container) return;
+    for (let i = 0; i < count; i++) {
       const p = document.createElement("span");
       p.className = "petal";
-      p.style.left = `${(i * 7.3 + (i % 3) * 4) % 96}%`;
-      p.style.animationDuration = `${8 + (i % 5) * 2.1}s`;
-      p.style.animationDelay = `${-(i * 1.3)}s`;
-      p.style.width = `${10 + (i % 4) * 2}px`;
+      p.style.left = `${(i * 7.3 + (i % 3) * 4) % 94}%`;
+      p.style.animationDuration = `${10 + (i % 5) * 2.6}s`;
+      p.style.animationDelay = `${-(i * 1.45)}s`;
+      p.style.width = `${10 + (i % 4) * 2.5}px`;
       p.style.height = `${7 + (i % 3) * 2}px`;
-      petalsLayer.appendChild(p);
+      container.appendChild(p);
     }
   }
+  spawnPetals($("petals-layer"), 14);
+  spawnPetals($("mobile-petals-layer"), 12);
 
-  // 10. Scroll reveal observer
-  const reveals = document.querySelectorAll(".reveal");
+  // 10. Katsudoto-style AOS scroll animation engine (once: false)
+  const aosEls = document.querySelectorAll("[data-aos]");
+  aosEls.forEach((el) => {
+    const dur = el.getAttribute("data-aos-duration");
+    const delay = el.getAttribute("data-aos-delay");
+    if (dur) el.style.setProperty("--aos-dur", `${dur}ms`);
+    if (delay) el.style.setProperty("--aos-delay", `${delay}ms`);
+  });
+
+  // Static elements (top-cover & sticky primary-pane) animate in right on load
+  requestAnimationFrame(() => {
+    document.querySelectorAll('[data-aos-static="true"]').forEach((el) => {
+      el.classList.add("aos-animate");
+    });
+  });
+
+  const scrollAosEls = [...aosEls].filter(
+    (el) => el.getAttribute("data-aos-static") !== "true"
+  );
+
   if ("IntersectionObserver" in window) {
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            io.unobserve(entry.target);
+            entry.target.classList.add("aos-animate");
+          } else {
+            // Re-animate smoothly when scrolling back up/down (like Katsudoto once: false)
+            entry.target.classList.remove("aos-animate");
           }
         });
       },
-      { threshold: 0.08 }
+      { threshold: 0.06, rootMargin: "0px 0px -3% 0px" }
     );
-    reveals.forEach((el) => io.observe(el));
+    scrollAosEls.forEach((el) => io.observe(el));
   } else {
-    reveals.forEach((el) => el.classList.add("is-visible"));
+    scrollAosEls.forEach((el) => el.classList.add("aos-animate"));
   }
 
   function escapeHtml(str) {
