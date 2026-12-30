@@ -427,8 +427,10 @@
   let loading = false;
   let pendingSubmission;
 
-  function attendanceLabel(val) {
-    if (val === "hadir") return "Hadir";
+  function attendanceLabel(val, guests) {
+    if (val === "hadir") {
+      return guests ? `Hadir (${guests} Org)` : "Hadir";
+    }
     if (val === "tidak-hadir") return "Tidak Hadir";
     return "Masih Ragu";
   }
@@ -444,7 +446,7 @@
     const badge = document.createElement("span");
     badge.className = "wish-attendance";
     badge.dataset.attendance = wish.attendance;
-    badge.textContent = attendanceLabel(wish.attendance);
+    badge.textContent = attendanceLabel(wish.attendance, wish.guests);
 
     header.append(name, badge);
 
@@ -453,11 +455,40 @@
     timeEl.dateTime = date.toISOString();
     timeEl.textContent = dateFmt.format(date) + " WIB";
 
-    const msg = document.createElement("p");
-    msg.textContent = wish.message;
+    li.append(header, timeEl);
 
-    li.append(header, timeEl, msg);
+    if (wish.message) {
+      const msg = document.createElement("p");
+      msg.textContent = wish.message;
+      li.append(msg);
+    }
     return li;
+  }
+
+  const LOCAL_RSVP_KEY = "rsvp_puput_chriss_v1";
+
+  function loadLocalWishes() {
+    try {
+      const raw = window.localStorage.getItem(LOCAL_RSVP_KEY);
+      const parsed = raw ? JSON.parse(raw) : [];
+      if (Array.isArray(parsed)) {
+        for (const w of parsed) {
+          if (w && w.id) wishes.set(w.id, w);
+        }
+      }
+    } catch {
+      // ignore storage errors
+    }
+    renderWishes();
+  }
+
+  function saveLocalWishes() {
+    try {
+      const ordered = [...wishes.values()].sort((a, b) => b.id - a.id).slice(0, 100);
+      window.localStorage.setItem(LOCAL_RSVP_KEY, JSON.stringify(ordered));
+    } catch {
+      // ignore storage errors
+    }
   }
 
   function renderWishes() {
@@ -466,13 +497,18 @@
     listEl.replaceChildren(...ordered.map(buildWishCard));
     listEl.hidden = ordered.length === 0;
     if (countEl) {
-      countEl.textContent = `${ordered.length} Ucapan & Doa Restu`;
+      countEl.hidden = ordered.length === 0;
+      countEl.textContent = `${ordered.length} Konfirmasi & Ucapan`;
     }
     if (moreBtn) moreBtn.hidden = !nextBefore;
   }
 
   async function loadWishes(older = false) {
-    if (!endpoint || loading) return;
+    if (!endpoint) {
+      loadLocalWishes();
+      return;
+    }
+    if (loading) return;
     loading = true;
     if (moreBtn) moreBtn.disabled = true;
     const url = new URL(endpoint);
@@ -502,7 +538,7 @@
     moreBtn.addEventListener("click", () => loadWishes(true));
   }
 
-  if (form && endpoint) {
+  if (form) {
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
       if (sendBtn && sendBtn.disabled) return;
@@ -511,10 +547,32 @@
         name: String(fd.get("name") || "").trim(),
         message: String(fd.get("message") || "").trim(),
         attendance: String(fd.get("attendance") || "hadir"),
+        guests: String(fd.get("guests") || "1"),
         website: String(fd.get("website") || ""),
       };
-      if (!details.name || !details.message) {
-        if (statusEl) statusEl.textContent = "Mohon isi nama dan ucapan terlebih dahulu.";
+      if (!details.name) {
+        if (statusEl) statusEl.textContent = "Mohon isi nama lengkap terlebih dahulu.";
+        return;
+      }
+      if (!endpoint) {
+        const entry = {
+          id: Date.now(),
+          name: details.name,
+          attendance: details.attendance,
+          guests: details.attendance === "hadir" ? details.guests : "",
+          message: details.message,
+          submitted_at: Math.floor(Date.now() / 1000),
+        };
+        wishes.set(entry.id, entry);
+        saveLocalWishes();
+        form.reset();
+        if (wishNameInput) wishNameInput.value = details.name;
+        renderWishes();
+        if (statusEl) statusEl.textContent = "Terima kasih, konfirmasi kehadiran Anda sudah tercatat.";
+        return;
+      }
+      if (!details.message) {
+        if (statusEl) statusEl.textContent = "Mohon isi ucapan terlebih dahulu.";
         return;
       }
       const sig = JSON.stringify(details);
@@ -522,7 +580,7 @@
         pendingSubmission = { signature: sig, id: crypto.randomUUID() };
       }
       if (sendBtn) sendBtn.disabled = true;
-      if (statusEl) statusEl.textContent = "Mengirim ucapan…";
+      if (statusEl) statusEl.textContent = "Mengirim konfirmasi…";
 
       try {
         const res = await fetch(endpoint, {
@@ -537,9 +595,9 @@
         form.reset();
         if (wishNameInput) wishNameInput.value = details.name;
         renderWishes();
-        if (statusEl) statusEl.textContent = "Terima kasih, ucapan & doa restu sudah terkirim.";
+        if (statusEl) statusEl.textContent = "Terima kasih, konfirmasi kehadiran & doa restu sudah terkirim.";
       } catch {
-        if (statusEl) statusEl.textContent = "Ucapan belum bisa dikirim. Silakan coba lagi sebentar.";
+        if (statusEl) statusEl.textContent = "Konfirmasi belum bisa dikirim. Silakan coba lagi sebentar.";
       } finally {
         if (sendBtn) sendBtn.disabled = false;
       }
