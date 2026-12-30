@@ -571,10 +571,6 @@
         if (statusEl) statusEl.textContent = "Terima kasih, konfirmasi kehadiran Anda sudah tercatat.";
         return;
       }
-      if (!details.message) {
-        if (statusEl) statusEl.textContent = "Mohon isi ucapan terlebih dahulu.";
-        return;
-      }
       const sig = JSON.stringify(details);
       if (pendingSubmission?.signature !== sig) {
         pendingSubmission = { signature: sig, id: crypto.randomUUID() };
